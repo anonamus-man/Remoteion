@@ -59,3 +59,22 @@ panel, or in `Root.tsx` `defaultProps`, and nothing about the animation breaks.
 4. Add them to `Reel.tsx` as `Series.Sequence` entries, tuning `durationInFrames`
    so each reveal lands on the word being spoken.
 5. Add `<Audio src={staticFile('vo.mp3')} />` at the top of `Reel` and adjust.
+
+---
+
+## Video: "3 Ways to Use Claude Code to Earn Money"
+
+Composition **`ClaudeMoney`** — 1920×1080, 30fps, ~54s, 14 scenes.
+Beat-by-beat script and VO timings: [`SCRIPT-claude-money.md`](./SCRIPT-claude-money.md).
+
+New style devices added for it (`src/components/extras.tsx`):
+
+- `CodeWindow` — terminal mockup with per-line typewriter + coloured success lines
+- `WayGrid` — three numbered cards, with a dim/focus state for callbacks
+- `MoneyBars` — springing bar chart with counting value labels
+- `Flow` — horizontal pipeline with drawing-in connector arrows
+- `PriceStamp` — overshoot "stamp" badge for earnings figures
+
+```bash
+npx remotion render ClaudeMoney out/claude-money.mp4
+```

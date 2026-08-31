@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {loadFont} from '@remotion/google-fonts/Poppins';
 import {FPS, LAYOUT} from './theme';
 import {Reel} from './Reel';
+import {ClaudeMoney, CLAUDE_MONEY_DURATION} from './ClaudeMoney';
 import {
   SceneChapter,
   SceneChecklist,
@@ -24,6 +25,13 @@ const base = {
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition
+      id="ClaudeMoney"
+      component={ClaudeMoney}
+      durationInFrames={CLAUDE_MONEY_DURATION}
+      {...base}
+    />
+
     <Composition id="Reel" component={Reel} durationInFrames={1170} {...base} />
 
     <Composition
