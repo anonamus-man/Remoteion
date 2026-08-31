@@ -346,3 +346,17 @@ export const Kicker: React.FC<{children: React.ReactNode; at?: number; color?: s
     </div>
   </Rise>
 );
+
+/* ------------------------------------------------------------------ */
+/* Smooth blinking caret opacity.                                      */
+/* Per Remotion's typography skill: cursors should fade, not flash.    */
+/* ------------------------------------------------------------------ */
+export const useCaretOpacity = (blinkFrames = 16) => {
+  const frame = useCurrentFrame();
+  return interpolate(
+    frame % blinkFrames,
+    [0, blinkFrames / 2, blinkFrames],
+    [1, 0, 1],
+    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}
+  );
+};

@@ -18,6 +18,7 @@ import {
   Kicker,
   Rise,
   WordReveal,
+  useCaretOpacity,
 } from '../components/primitives';
 
 const Center: React.FC<{children: React.ReactNode; gap?: number}> = ({children, gap = 40}) => (
@@ -409,6 +410,7 @@ export const SceneSearchMock: React.FC<{query?: string; suggestions?: string[]}>
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const caret = useCaretOpacity();
   const chars = Math.floor(
     interpolate(frame, [12, 12 + query.length * 1.6], [0, query.length], {
       extrapolateLeft: 'clamp',
@@ -438,7 +440,7 @@ export const SceneSearchMock: React.FC<{query?: string; suggestions?: string[]}>
             </svg>
             <div style={{fontSize: 38, fontWeight: 600}}>
               {typed}
-              <span style={{opacity: Math.floor(frame / 8) % 2 ? 0 : 1, color: COLORS.accent}}>|</span>
+              <span style={{opacity: caret, color: COLORS.accent}}>▌</span>
             </div>
           </div>
           {suggestions.map((s, i) => {

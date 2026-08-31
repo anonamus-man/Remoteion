@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COLORS, FONT, LAYOUT, POP, SOFT} from '../theme';
-import {Rise} from './primitives';
+import {Rise, useCaretOpacity} from './primitives';
 
 /* ------------------------------------------------------------------ */
 /* Terminal / code window mockup with typewriter lines                 */
@@ -16,6 +16,7 @@ export const CodeWindow: React.FC<{
   at?: number;
 }> = ({title = 'claude', lines, width = 1180, charsPerFrame = 1.8, at = 0}) => {
   const frame = useCurrentFrame();
+  const caret = useCaretOpacity();
   return (
     <Rise at={at} y={50}>
       <div
@@ -78,7 +79,7 @@ export const CodeWindow: React.FC<{
                 ) : null}
                 {l.text.slice(0, n)}
                 {!done ? (
-                  <span style={{color: COLORS.accent, opacity: Math.floor(frame / 6) % 2 ? 0.2 : 1}}>
+                  <span style={{color: COLORS.accent, opacity: caret}}>
                     ▋
                   </span>
                 ) : null}
