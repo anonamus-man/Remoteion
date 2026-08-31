@@ -3,3 +3,4 @@ out
 .remotion
 build
 dist
+vendor/

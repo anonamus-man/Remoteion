@@ -20,14 +20,16 @@ const WAYS = [
   {n: '03', title: 'Productise a tool', sub: 'One niche pain → one paid micro-SaaS'},
 ];
 
-const Stage: React.FC<{children: React.ReactNode; gap?: number; top?: React.ReactNode}> = ({
-  children,
-  gap = 46,
-  top,
-}) => (
-  <AbsoluteFill>
+const Stage: React.FC<{
+  children: React.ReactNode;
+  gap?: number;
+  top?: React.ReactNode;
+  name?: string;
+}> = ({children, gap = 46, top, name = 'Scene'}) => (
+  <AbsoluteFill name={name}>
     <Backdrop />
     <AbsoluteFill
+      name="Content"
       style={{
         alignItems: 'center',
         justifyContent: 'center',
@@ -44,7 +46,7 @@ const Stage: React.FC<{children: React.ReactNode; gap?: number; top?: React.Reac
 
 /* ---------------------------------------------------------------- 0. HOOK */
 const Hook: React.FC = () => (
-  <Stage gap={38}>
+  <Stage gap={38} name="Hook">
     <Kicker at={0}>Claude Code</Kicker>
     <WordReveal
       text="3 ways to actually EARN with Claude Code"
@@ -63,7 +65,7 @@ const Hook: React.FC = () => (
 
 /* ------------------------------------------------------- 1. PROBLEM FRAME */
 const Problem: React.FC = () => (
-  <Stage gap={44}>
+  <Stage gap={44} name="Problem">
     <WordReveal
       text="Everyone is using it to code. Almost nobody is charging for it."
       at={0}
@@ -100,7 +102,7 @@ const Problem: React.FC = () => (
 
 /* -------------------------------------------------------- 2. THE OVERVIEW */
 const Overview: React.FC<{active?: number | null}> = ({active = null}) => (
-  <Stage gap={56}>
+  <Stage gap={56} name="Overview">
     <WordReveal text="The three plays" at={0} size={FONT.h2} />
     <WayGrid items={WAYS} at={10} activeIndex={active} />
   </Stage>
@@ -108,7 +110,7 @@ const Overview: React.FC<{active?: number | null}> = ({active = null}) => (
 
 /* ------------------------------------------------------------ WAY 1 BODY */
 const WayOne: React.FC = () => (
-  <Stage gap={40}>
+  <Stage gap={40} name="Way 1 - Client MVPs">
     <Kicker at={0}>Way 01 · Client MVPs</Kicker>
     <WordReveal
       text="Sell speed, not code"
@@ -132,7 +134,7 @@ const WayOne: React.FC = () => (
 );
 
 const WayOneMath: React.FC = () => (
-  <Stage gap={44}>
+  <Stage gap={44} name="Way 1 - Economics">
     <WordReveal text="Why clients pay for this" at={0} size={FONT.h3} />
     <MoneyBars
       at={12}
@@ -152,7 +154,7 @@ const WayOneMath: React.FC = () => (
 
 /* ------------------------------------------------------------ WAY 2 BODY */
 const WayTwo: React.FC = () => (
-  <Stage gap={44}>
+  <Stage gap={44} name="Way 2 - Automation">
     <Kicker at={0}>Way 02 · Automation</Kicker>
     <WordReveal
       text="Every business has a boring, expensive task"
@@ -197,7 +199,7 @@ const WayTwo: React.FC = () => (
 const WayTwoMoney: React.FC = () => {
   const frame = useCurrentFrame();
   return (
-    <Stage gap={30}>
+    <Stage gap={30} name="Way 2 - Revenue">
       <Rise at={0}>
         <div style={{fontFamily: FONT.family, fontSize: FONT.body, color: COLORS.textDim}}>
           One automation, five clients, every month
@@ -229,7 +231,7 @@ const WayTwoMoney: React.FC = () => {
 
 /* ---------------------------------------------------------- WAY 3 BODY */
 const WayThree: React.FC = () => (
-  <Stage gap={44}>
+  <Stage gap={44} name="Way 3 - Micro-SaaS">
     <Kicker at={0}>Way 03 · Micro-SaaS</Kicker>
     <WordReveal
       text="Stop building for everyone. Build one tool for one niche."
@@ -270,7 +272,7 @@ const WayThree: React.FC = () => (
 );
 
 const WayThreeMoney: React.FC = () => (
-  <Stage gap={40}>
+  <Stage gap={40} name="Way 3 - Revenue">
     <WordReveal text="Small numbers still work" at={0} size={FONT.h3} />
     <Rise at={14}>
       <div style={{display: 'flex', alignItems: 'center', gap: 40, fontFamily: FONT.family}}>
@@ -301,7 +303,7 @@ const Recap: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <Stage gap={50}>
+    <Stage gap={50} name="Recap">
       <WordReveal text="Pick ONE and start this week" at={0} size={FONT.h2} highlight={['ONE']} />
       <div style={{display: 'flex', flexDirection: 'column', gap: 20}}>
         {[
@@ -356,7 +358,7 @@ const Recap: React.FC = () => {
 
 /* -------------------------------------------------------------- OUTRO */
 const Outro: React.FC = () => (
-  <Stage gap={44}>
+  <Stage gap={44} name="Outro">
     <WordReveal
       text="The tool is not the business. The offer is."
       at={0}
@@ -386,57 +388,57 @@ const Outro: React.FC = () => (
 export const ClaudeMoney: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: COLORS.bg}}>
     <Series>
-      <Series.Sequence durationInFrames={135}>
+      <Series.Sequence name="Hook" durationInFrames={135}>
         <Hook />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={120}>
+      <Series.Sequence name="Problem" durationInFrames={120}>
         <Problem />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={110}>
+      <Series.Sequence name="Overview" durationInFrames={110}>
         <Overview />
       </Series.Sequence>
 
-      <Series.Sequence durationInFrames={75}>
+      <Series.Sequence name="Chapter 01" durationInFrames={75}>
         <SceneChapter n="01" title="Ship client MVPs" />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={165}>
+      <Series.Sequence name="Way 1 - Code" durationInFrames={165}>
         <WayOne />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={130}>
+      <Series.Sequence name="Way 1 - Money" durationInFrames={130}>
         <WayOneMath />
       </Series.Sequence>
 
-      <Series.Sequence durationInFrames={75}>
+      <Series.Sequence name="Chapter 02" durationInFrames={75}>
         <SceneChapter n="02" title="Sell automation" />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={165}>
+      <Series.Sequence name="Way 2 - Flow" durationInFrames={165}>
         <WayTwo />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={120}>
+      <Series.Sequence name="Way 2 - Money" durationInFrames={120}>
         <WayTwoMoney />
       </Series.Sequence>
 
-      <Series.Sequence durationInFrames={75}>
+      <Series.Sequence name="Chapter 03" durationInFrames={75}>
         <SceneChapter n="03" title="Productise a tool" />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={160}>
+      <Series.Sequence name="Way 3 - Niche" durationInFrames={160}>
         <WayThree />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={130}>
+      <Series.Sequence name="Way 3 - Money" durationInFrames={130}>
         <WayThreeMoney />
       </Series.Sequence>
 
-      <Series.Sequence durationInFrames={140}>
+      <Series.Sequence name="Recap" durationInFrames={140}>
         <Recap />
       </Series.Sequence>
-      <Series.Sequence durationInFrames={110}>
+      <Series.Sequence name="Outro" durationInFrames={110}>
         <Outro />
       </Series.Sequence>
     </Series>
 
     {/* accent wipes on the three chapter boundaries */}
     {[365, 710, 1040].map((f) => (
-      <Sequence key={f} from={f - 12} durationInFrames={26}>
+      <Sequence key={f} name="Chapter wipe" from={f - 12} durationInFrames={26}>
         <Wipe at={0} />
       </Sequence>
     ))}
