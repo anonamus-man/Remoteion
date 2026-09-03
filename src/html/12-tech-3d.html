@@ -1,0 +1,276 @@
+<!-- =====================================================================
+     08 · TECH WEBSITE
+     ===================================================================== -->
+<section class="exp exp--tech" id="exp-08" data-stop data-idx="08" data-name="TECH WEBSITE">
+
+  <nav class="tc-nav">
+    <a class="tc-nav__mark" href="#exp-08"><i></i> REMOTEION</a>
+    <div class="tc-nav__links">
+      <a href="#tc-platform">Platform</a>
+      <a href="#tc-modules">Modules</a>
+      <a href="#tc-spec">Spec</a>
+      <a href="#tc-access">Docs</a>
+    </div>
+    <span class="tc-status"><i></i> All systems nominal</span>
+    <a class="tc-btn" href="#tc-access">Request access</a>
+  </nav>
+
+  <header class="tc-hero" id="tc-platform">
+    <div>
+      <p class="tc-mono" data-rv>08 — Tech Website · v4.2 runtime</p>
+      <h1 class="tc-hero__h" data-rv="lines" style="--d:90ms">
+        <span><span>Deploy anywhere.</span></span>
+        <span><span><u>Observe</u> everything.</span></span>
+      </h1>
+      <p class="tc-hero__p" data-rv style="--d:220ms">
+        Remoteion is an edge runtime and control plane for teams that ship
+        continuously. One binary, eighteen regions, deterministic replay,
+        and telemetry that does not need a second vendor.
+      </p>
+      <div class="tc-hero__acts" data-rv style="--d:300ms">
+        <a class="tc-btn tc-btn--solid" href="#tc-access">Request access →</a>
+        <a class="tc-btn" href="#tc-modules">Read the docs</a>
+      </div>
+      <div class="tc-hero__meta" data-rv style="--d:380ms">
+        <div><b data-count="18">18</b><span class="tc-mono">Edge regions</span></div>
+        <div><b data-count="38" data-suf="ms">38ms</b><span class="tc-mono">Cold start p50</span></div>
+        <div><b data-count="99" data-suf=".99%">99.99%</b><span class="tc-mono">Rolling uptime</span></div>
+      </div>
+    </div>
+
+    <div class="tc-term" data-rv style="--d:200ms">
+      <div class="tc-term__bar"><i></i><span>remoteion · zsh · 96×24</span></div>
+      <pre aria-live="off">$ </pre>
+    </div>
+  </header>
+
+  <section class="tc-sec" id="tc-telemetry">
+    <div class="tc-sec__head">
+      <div>
+        <p class="tc-mono" data-rv>Live telemetry</p>
+        <h2 data-rv style="--d:80ms">The control plane, shown honestly.</h2>
+      </div>
+      <span class="tc-status"><i></i> Streaming · 1s resolution</span>
+    </div>
+
+    <div class="tc-tele">
+      <article class="tc-card tc-card--a" data-rv>
+        <h3>Requests / second · 24h</h3>
+        <span class="tc-card__v"><span data-count="148">148</span>k<i>rps</i></span>
+        <svg viewBox="0 0 300 92" preserveAspectRatio="none" role="img" aria-label="Request volume over 24 hours">
+          <g class="gl"><line x1="0" y1="23" x2="300" y2="23"/><line x1="0" y1="46" x2="300" y2="46"/><line x1="0" y1="69" x2="300" y2="69"/></g>
+          <path class="ln" vector-effect="non-scaling-stroke" d="M0,70 C20,66 32,50 50,54 C68,58 78,34 96,30 C114,26 126,44 144,40 C162,36 174,20 192,24 C210,28 222,12 240,16 C258,20 272,30 300,10"/>
+          <path class="ln ln2" vector-effect="non-scaling-stroke" d="M0,82 C24,80 40,74 62,76 C84,78 96,64 118,66 C140,68 152,58 174,60 C196,62 210,50 232,52 C254,54 276,44 300,38"/>
+        </svg>
+      </article>
+
+      <article class="tc-card tc-card--b" data-rv style="--d:90ms">
+        <h3>Region saturation</h3>
+        <div class="tc-bars">
+          <div class="tc-bars__r"><span>fra-1</span><span class="tc-bars__t"><i style="--w:82%"></i></span><span>82%</span></div>
+          <div class="tc-bars__r"><span>iad-1</span><span class="tc-bars__t"><i style="--w:64%"></i></span><span>64%</span></div>
+          <div class="tc-bars__r"><span>nrt-2</span><span class="tc-bars__t"><i style="--w:47%"></i></span><span>47%</span></div>
+          <div class="tc-bars__r"><span>gru-1</span><span class="tc-bars__t"><i style="--w:31%"></i></span><span>31%</span></div>
+        </div>
+      </article>
+
+      <article class="tc-card tc-card--c" data-rv style="--d:180ms">
+        <h3>Error budget</h3>
+        <span class="tc-card__v"><span data-count="73">73</span><i>% remaining</i></span>
+        <div class="tc-bars">
+          <div class="tc-bars__r"><span>30d</span><span class="tc-bars__t"><i style="--w:73%"></i></span><span>ok</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tc-sec" id="tc-modules" data-tabs>
+    <div class="tc-sec__head">
+      <div>
+        <p class="tc-mono" data-rv>Modules</p>
+        <h2 data-rv style="--d:80ms">Four systems. One binary.</h2>
+      </div>
+    </div>
+
+    <div class="tc-tabs" role="tablist">
+      <button type="button" class="is-on" role="tab">Runtime</button>
+      <button type="button" role="tab">Edge mesh</button>
+      <button type="button" role="tab">Replay</button>
+      <button type="button" role="tab">Observability</button>
+    </div>
+
+    <div class="tc-panel is-on" role="tabpanel">
+      <div>
+        <h3>A runtime with no cold surprises</h3>
+        <p>WebAssembly isolation with snapshot restore. Instances resume from a memory image in under 40ms, so scale-to-zero costs you nothing at the request boundary.</p>
+        <ul><li>Snapshot restore p50 · 38ms</li><li>Per-tenant memory ceilings</li><li>Deterministic clock injection</li><li>Zero-copy host bindings</li></ul>
+      </div>
+      <div class="tc-diagram">
+        <svg viewBox="0 0 320 190" role="img" aria-label="Runtime architecture">
+          <rect class="box" x="10" y="14" width="120" height="34" rx="3"/>
+          <text x="22" y="35">REQUEST</text>
+          <rect class="box" x="10" y="76" width="120" height="34" rx="3"/>
+          <text x="22" y="97">SCHEDULER</text>
+          <rect class="box" x="190" y="46" width="120" height="34" rx="3"/>
+          <text x="202" y="67">WASM ISOLATE</text>
+          <rect class="box" x="190" y="118" width="120" height="34" rx="3"/>
+          <text x="202" y="139">SNAPSHOT</text>
+          <path class="dash" d="M70 48 L70 76 M130 93 L190 63 M130 93 L190 135 M250 118 L250 80"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="tc-panel" role="tabpanel">
+      <div>
+        <h3>One deploy, eighteen points of presence</h3>
+        <p>Artefacts are content-addressed and replicated before the deploy call returns. Routing decisions are made at the edge with full request context.</p>
+        <ul><li>Anycast + weighted latency routing</li><li>Region pinning for data residency</li><li>Automatic failover in &lt;900ms</li><li>Per-region traffic shaping</li></ul>
+      </div>
+      <div class="tc-diagram">
+        <svg viewBox="0 0 320 190" role="img" aria-label="Edge mesh topology">
+          <circle class="box" cx="160" cy="95" r="26"/>
+          <text x="140" y="98">CORE</text>
+          <circle class="box" cx="52" cy="42" r="16"/><circle class="box" cx="268" cy="42" r="16"/>
+          <circle class="box" cx="40" cy="146" r="16"/><circle class="box" cx="280" cy="146" r="16"/>
+          <circle class="box" cx="160" cy="24" r="12"/><circle class="box" cx="160" cy="166" r="12"/>
+          <path class="dash" d="M160 69 L52 42 M160 69 L268 42 M160 121 L40 146 M160 121 L280 146 M160 69 L160 36 M160 121 L160 154"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="tc-panel" role="tabpanel">
+      <div>
+        <h3>Re-run history exactly as it happened</h3>
+        <p>Every invocation is recorded with its inputs, code hash and clock. Replay a production incident against a candidate build without touching live traffic.</p>
+        <ul><li>Content-addressed invocation log</li><li>Clock and entropy injection</li><li>Diff reports against a candidate</li><li>90-day default retention</li></ul>
+      </div>
+      <div class="tc-diagram">
+        <svg viewBox="0 0 320 190" role="img" aria-label="Replay pipeline">
+          <rect class="box" x="14" y="76" width="86" height="34" rx="3"/><text x="26" y="97">RECORD</text>
+          <rect class="box" x="118" y="76" width="86" height="34" rx="3"/><text x="130" y="97">STORE</text>
+          <rect class="box" x="222" y="40" width="86" height="34" rx="3"/><text x="234" y="61">REPLAY</text>
+          <rect class="box" x="222" y="112" width="86" height="34" rx="3"/><text x="240" y="133">DIFF</text>
+          <path class="dash" d="M100 93 L118 93 M204 88 L222 57 M204 98 L222 129"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="tc-panel" role="tabpanel">
+      <div>
+        <h3>Telemetry that ships with the runtime</h3>
+        <p>Traces, metrics and structured logs are emitted by the runtime itself, with no SDK to instrument and no sampling decisions left to chance.</p>
+        <ul><li>OpenTelemetry native</li><li>Tail-based sampling</li><li>Exemplars on every metric</li><li>Self-hosted or managed backend</li></ul>
+      </div>
+      <div class="tc-diagram">
+        <svg viewBox="0 0 320 190" role="img" aria-label="Observability flow">
+          <rect class="box" x="14" y="20" width="292" height="30" rx="3"/><text x="26" y="39">RUNTIME EMITTER</text>
+          <rect class="box" x="14" y="70" width="90" height="30" rx="3"/><text x="30" y="89">TRACES</text>
+          <rect class="box" x="115" y="70" width="90" height="30" rx="3"/><text x="131" y="89">METRICS</text>
+          <rect class="box" x="216" y="70" width="90" height="30" rx="3"/><text x="236" y="89">LOGS</text>
+          <rect class="box" x="14" y="122" width="292" height="30" rx="3"/><text x="26" y="141">QUERY LAYER</text>
+          <path class="dash" d="M59 50 L59 70 M160 50 L160 70 M261 50 L261 70 M59 100 L59 122 M160 100 L160 122 M261 100 L261 122"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="tc-sec" id="tc-spec">
+    <div class="tc-sec__head">
+      <div>
+        <p class="tc-mono" data-rv>Specification</p>
+        <h2 data-rv style="--d:80ms">Numbers, not adjectives.</h2>
+      </div>
+    </div>
+    <table class="tc-spec" data-rv style="--d:120ms">
+      <thead><tr><th>Property</th><th>Value</th><th>Method</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Cold start (snapshot restore)</td><td>38 ms p50</td><td>Synthetic, 18 regions</td><td class="ok">PASS</td></tr>
+        <tr><td>Request overhead</td><td>1.2 ms p99</td><td>Shadow traffic, 30d</td><td class="ok">PASS</td></tr>
+        <tr><td>Deploy propagation</td><td>&lt; 4 s global</td><td>Content-addressed push</td><td class="ok">PASS</td></tr>
+        <tr><td>Failover time</td><td>900 ms</td><td>Region kill drill</td><td class="ok">PASS</td></tr>
+        <tr><td>Isolation boundary</td><td>WebAssembly</td><td>Per-tenant, no shared heap</td><td class="ok">PASS</td></tr>
+        <tr><td>Attestation</td><td>SLSA level 3</td><td>Signed provenance</td><td class="ok">PASS</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="tc-sec" id="tc-access">
+    <div class="tc-cta" data-rv>
+      <h2>Private beta · cohort 09 opening</h2>
+      <form>
+        <input type="email" placeholder="you@company.com" aria-label="Work email">
+        <button class="tc-btn tc-btn--solid" type="submit">Request access →</button>
+      </form>
+      <small>40 seats · Infrastructure teams shipping more than ten times a day</small>
+    </div>
+  </section>
+
+  <footer class="tc-foot">
+    <span>© 2026 Remoteion Systems</span>
+    <nav><a href="#tc-platform">Platform</a><a href="#tc-modules">Modules</a><a href="#tc-spec">Spec</a><a href="#tc-access">Status</a><a href="#tc-access">Security</a></nav>
+    <span>build 4.2.118 · sha 9f3ac02</span>
+  </footer>
+</section>
+
+<!-- ================= GATE 08 · TECH → 3D ================= -->
+<div class="gate g8" data-scene data-stop data-from="TECH" data-to="3D" data-to-idx="09" aria-hidden="true">
+  <div class="gate__stage">
+    <div class="gate__layer g8__bg"></div>
+    <div class="gate__layer g8__deep"></div>
+    <div class="g8__floor"></div>
+    <div class="g8__grid"></div>
+    <div class="g8__horizon"></div>
+    <div class="g8__word">Dimension<em>Enter depth</em></div>
+    <div class="gate__cap"><i></i> Entering · 3D Website</div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     09 · 3D WEBSITE
+     ===================================================================== -->
+<section class="exp exp--3d" id="exp-09" data-scene data-stop data-idx="09" data-name="3D WEBSITE">
+  <div class="td-sticky">
+    <div class="td-fallback" aria-hidden="true"></div>
+    <canvas class="td-canvas" aria-label="Interactive 3D scene — drag to rotate, scroll to travel" role="img"></canvas>
+    <div class="td-vignette" aria-hidden="true"></div>
+
+    <div class="td-copy">
+      <p class="td-copy__k">09 · 3D Website</p>
+      <h2>Dimension<em>Scroll to travel through it</em></h2>
+      <p>A live WebGL volume — shaded geometry, an orbiting shell and a depth field of 700 points. Drag it. Then keep scrolling; the camera moves with you.</p>
+    </div>
+
+    <div class="td-space" aria-hidden="true">
+      <div class="td-plate td-plate--1"><span class="td-plate__k">Geometry</span><span class="td-plate__v">960</span><span class="td-plate__d">Flat-shaded facets, single draw call.</span><span class="td-plate__bar" style="--w:78%"><i></i></span></div>
+      <div class="td-plate td-plate--2"><span class="td-plate__k">Depth field</span><span class="td-plate__v">700</span><span class="td-plate__d">Points, distance-attenuated.</span><span class="td-plate__bar" style="--w:62%"><i></i></span></div>
+      <div class="td-plate td-plate--3"><span class="td-plate__k">Camera dolly</span><span class="td-plate__v">7.6 → 3.2</span><span class="td-plate__d">Driven by scroll position.</span><span class="td-plate__bar" style="--w:44%"><i></i></span></div>
+      <div class="td-plate td-plate--4"><span class="td-plate__k">Draw calls</span><span class="td-plate__v">4</span><span class="td-plate__d">Mesh, wire, ring, points.</span><span class="td-plate__bar" style="--w:90%"><i></i></span></div>
+    </div>
+
+    <div class="td-scroll" aria-hidden="true">
+      <span>Depth</span>
+      <span class="td-scroll__t"><i></i></span>
+      <span>0 → 1</span>
+    </div>
+
+    <div class="td-hud">
+      <div class="td-hud__g"><b id="tdFps">— fps</b><s>Render</s></div>
+      <div class="td-hud__g"><b>WebGL 1.0</b><s>Context</s></div>
+      <div class="td-hud__g"><b>4</b><s>Programs</s></div>
+      <span class="td-hint"><i></i> Drag to rotate · scroll to travel</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GATE 09 · 3D → EDITORIAL MINIMAL ================= -->
+<div class="gate g9" data-scene data-stop data-from="3D" data-to="EDITORIAL MINIMAL" data-to-idx="10" aria-hidden="true">
+  <div class="gate__stage">
+    <div class="gate__layer g9__deep"></div>
+    <div class="g9__bits"></div>
+    <div class="gate__layer g9__white"></div>
+    <div class="g9__rule"></div>
+    <div class="g9__word"><em>Clarity</em></div>
+    <div class="g9__n">01 — Clarity</div>
+    <div class="gate__cap" style="color:#101010"><i></i> Entering · Editorial Minimal Website</div>
+  </div>
+</div>

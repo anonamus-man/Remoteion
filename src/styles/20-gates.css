@@ -1,0 +1,717 @@
+/* =====================================================================
+   WEB DESIGNER — 20 · GATES
+   Twelve bespoke transitions. Each one morphs the outgoing design
+   system into the incoming one — no fades, no slides, no generic FX.
+   Every gate is a sticky 100vh stage driven by --p (0 → 1).
+   ===================================================================== */
+
+.gate__cap {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(18px, 4vh, 40px);
+  z-index: 30;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  opacity: calc(var(--mid, 0) * .8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.gate__cap i { display: block; width: 26px; height: 1px; background: currentColor; opacity: .6; }
+
+/* =====================================================================
+   G1 · PORTFOLIO → BUSINESS
+   Display type stretches, collapses into a rule, corporate field rises.
+   ===================================================================== */
+.g1 { --a: clamp(0, calc(var(--p, 0) * 2.1), 1); --b: clamp(0, calc(var(--p, 0) * 2 - 1), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g1__bone { position: absolute; inset: 0; background: #f1ede4; }
+.g1__navy {
+  position: absolute;
+  inset: 0;
+  background: #0b1a2b;
+  clip-path: inset(calc((1 - var(--a)) * 100%) 0 0 0);
+}
+.g1__navy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: var(--b);
+}
+.g1__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 144;
+  font-size: clamp(38px, 11vw, 170px);
+  line-height: 1;
+  letter-spacing: calc(-.03em - var(--a) * .02em);
+  text-transform: uppercase;
+  color: #141210;
+  transform: scale(calc(1 + var(--a) * 2.4), calc(1 - var(--b) * .965));
+  mix-blend-mode: difference;
+  color: #fff;
+}
+.g1__rule {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, .5);
+  transform: scaleX(var(--b));
+  transform-origin: 0 50%;
+}
+.g1__bar {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: calc(50% - 34px);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+  opacity: var(--b);
+  transform: translate3d(0, calc((1 - var(--b)) * 16px), 0);
+  color: #fff;
+}
+.g1__bar span { font-family: var(--f-corp); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.g1__bar em { font-style: normal; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+
+/* =====================================================================
+   G2 · BUSINESS → SAAS
+   The corporate layout shatters into tiles that snap into a product
+   window; the SaaS interface assembles inside it.
+   ===================================================================== */
+.g2 { --a: clamp(0, calc(var(--p, 0) * 2.4), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g2__bg { position: absolute; inset: 0; background: #0b1a2b; }
+.g2__veil {
+  position: absolute;
+  inset: 0;
+  background: #070a12;
+  opacity: var(--a);
+}
+.g2__corp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 0 var(--pad);
+  color: #fff;
+  opacity: calc(1 - var(--a) * 1.5);
+  transform: translate3d(0, calc(var(--a) * -6vh), 0);
+}
+.g2__corp h2 { font-family: var(--f-corp); font-weight: 700; font-size: clamp(26px, 5vw, 74px); letter-spacing: -.03em; line-height: 1.04; }
+.g2__corp p { font-family: var(--f-mono); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+
+.g2__tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(7, 1fr); gap: 6px; padding: 8vh var(--pad); }
+.g2__tiles i {
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 4px;
+  transform:
+    translate3d(calc(var(--tx, 0px) * (1 - var(--a))), calc(var(--ty, 0px) * (1 - var(--a))), 0)
+    rotate(calc(var(--rot, 0deg) * (1 - var(--a))))
+    scale(calc(var(--sc, .3) + (1 - var(--sc, .3)) * var(--a)));
+  opacity: calc(var(--a) * (1 - var(--b)) * .9 + var(--b) * .16);
+  will-change: transform, opacity;
+}
+.g2__win {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(760px, calc(100vw - 2 * var(--pad)));
+  aspect-ratio: 16 / 10;
+  transform: translate(-50%, -50%) scale(calc(.86 + var(--b) * .14));
+  opacity: var(--b);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02));
+  box-shadow: 0 60px 120px -50px #000, 0 0 80px -30px rgba(124, 92, 255, .5);
+  overflow: hidden;
+}
+.g2__win__bar { display: flex; align-items: center; gap: 7px; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.g2__win__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.g2__win__bar i:first-child { background: #ff5f57; }
+.g2__win__bar i:nth-child(2) { background: #febc2e; }
+.g2__win__bar i:nth-child(3) { background: #28c840; }
+.g2__win__bar em { margin-left: 10px; font-style: normal; font-family: var(--f-mono); font-size: 9px; letter-spacing: .16em; color: rgba(255, 255, 255, .5); }
+.g2__win__body { display: grid; grid-template-columns: 120px 1fr; height: calc(100% - 37px); }
+.g2__win__side { border-right: 1px solid rgba(255, 255, 255, .1); padding: 12px; display: grid; gap: 7px; align-content: start; }
+.g2__win__side i { display: block; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .14); }
+.g2__win__side i:first-child { background: rgba(124, 92, 255, .6); }
+.g2__win__main { padding: 14px; display: grid; gap: 10px; align-content: start; }
+.g2__win__main i { display: block; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .1); }
+.g2__win__main i:nth-child(1) { width: 40%; background: rgba(47, 214, 195, .5); }
+.g2__win__main i:nth-child(2) { height: 60px; background: linear-gradient(120deg, rgba(124, 92, 255, .3), rgba(47, 214, 195, .18)); }
+.g2__win__main i:nth-child(4) { width: 72%; }
+@media (max-width: 700px) { .g2__win__body { grid-template-columns: 1fr; } .g2__win__side { display: none; } }
+
+/* =====================================================================
+   G3 · SAAS → GLASSMORPHISM
+   Opaque UI panels turn translucent, round off and drift apart while
+   the light field blooms behind them.
+   ===================================================================== */
+.g3 { --a: clamp(0, calc(var(--p, 0) * 1.9), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g3__bg { position: absolute; inset: 0; background: #070a12; }
+.g3__field {
+  position: absolute;
+  inset: -20%;
+  opacity: var(--a);
+  background:
+    radial-gradient(38% 34% at 24% 28%, #6d28d9 0%, transparent 62%),
+    radial-gradient(34% 32% at 76% 22%, #0e7490 0%, transparent 60%),
+    radial-gradient(42% 38% at 66% 80%, #be185d 0%, transparent 62%),
+    linear-gradient(160deg, #150c2e, #0a0618);
+  transform: scale(calc(.9 + var(--a) * .2));
+}
+.g3__panels { position: absolute; inset: 0; }
+.g3__panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(300px, 42vw);
+  padding: 20px;
+  border-radius: calc(8px + var(--a) * 20px);
+  background: rgba(255, 255, 255, calc(.92 - var(--a) * .84));
+  -webkit-backdrop-filter: blur(calc(var(--a) * 26px));
+  backdrop-filter: blur(calc(var(--a) * 26px));
+  border: 1px solid rgba(255, 255, 255, calc(.2 + var(--a) * .5));
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, .8);
+  transform: translate(-50%, -50%) translate3d(var(--dx), var(--dy), 0) rotate(var(--dr));
+  color: #0c0a1a;
+  will-change: transform;
+}
+.g3__panel h3 { font-family: var(--f-corp); font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+.g3__panel p { margin-top: 8px; font-size: 12.5px; line-height: 1.6; opacity: .7; }
+.g3__panel i {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #a78bfa, #6ee7ff);
+  width: var(--w, 60%);
+}
+.g3__panel--1 { --dx: calc(-50% * var(--b) - var(--b) * 30vw); --dy: calc(-14vh * var(--b)); --dr: calc(var(--b) * -8deg); }
+.g3__panel--2 { --dx: 0px; --dy: calc(var(--b) * 2vh); --dr: calc(var(--b) * 3deg); z-index: 3; }
+.g3__panel--3 { --dx: calc(50% * var(--b) + var(--b) * 30vw); --dy: calc(14vh * var(--b)); --dr: calc(var(--b) * 9deg); }
+.g3__chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translate3d(0, calc(28vh - var(--b) * 4vh), 0);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, calc(.06 + var(--a) * .1));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, .3);
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: var(--a);
+}
+@media (max-width: 760px) {
+  .g3__panel { width: min(230px, 70vw); }
+  .g3__panel--1 { --dx: calc(var(--b) * -22vw); }
+  .g3__panel--3 { --dx: calc(var(--b) * 22vw); }
+}
+
+/* =====================================================================
+   G4 · GLASS → PREMIUM
+   One glass sheet expands until it fills the frame; the frost clears
+   and a full-bleed premium plate is left behind.
+   ===================================================================== */
+.g4 { --a: clamp(0, calc(var(--p, 0) * 2), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g4__bg { position: absolute; inset: 0; background: linear-gradient(160deg, #150c2e, #0a0618); }
+.g4__wash { position: absolute; inset: 0; background: #f7f5f1; opacity: var(--b); }
+.g4__sheet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(560px, 62vw);
+  aspect-ratio: 16 / 10;
+  border-radius: calc(26px * (1 - var(--b)));
+  background: rgba(255, 255, 255, calc(.1 + var(--a) * .1));
+  -webkit-backdrop-filter: blur(calc(26px * (1 - var(--b))));
+  backdrop-filter: blur(calc(26px * (1 - var(--b))));
+  border: 1px solid rgba(255, 255, 255, calc(.5 * (1 - var(--b))));
+  transform: translate(-50%, -50%) scale(calc(1 + var(--b) * 3.2));
+  overflow: hidden;
+  box-shadow: 0 40px 100px -40px rgba(0, 0, 0, .9);
+}
+.g4__sheet__img {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/img/premium.jpg");
+  background-size: cover;
+  background-position: 50% 40%;
+  opacity: var(--b);
+  transform: scale(calc(1.1 - var(--b) * .06));
+}
+.g4__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--f-classic);
+  font-weight: 300;
+  font-size: clamp(26px, 5vw, 78px);
+  letter-spacing: .06em;
+  color: #16150f;
+  opacity: var(--b);
+  transform: translate3d(0, calc((1 - var(--b)) * 18px), 0);
+}
+.g4__word em { font-style: italic; }
+.g4__rule { position: absolute; left: 50%; top: calc(50% + clamp(40px, 7vh, 80px)); width: 120px; height: 1px; background: rgba(22, 21, 15, .4); transform: translateX(-50%) scaleX(var(--b)); }
+
+/* =====================================================================
+   G5 · PREMIUM → LUXURY
+   Light drains out, letterbox bars close, gold tracking expands.
+   ===================================================================== */
+.g5 { --a: clamp(0, calc(var(--p, 0) * 2), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g5__img {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/img/luxury.jpg");
+  background-size: cover;
+  background-position: 50% 50%;
+  filter: saturate(calc(1 - var(--a) * .8)) brightness(calc(1 - var(--a) * .55)) contrast(calc(1 + var(--a) * .18));
+  transform: scale(calc(1 + var(--a) * .12));
+}
+.g5__dark { position: absolute; inset: 0; background: #060505; opacity: calc(var(--a) * .55); }
+.g5__lb { position: absolute; left: 0; right: 0; height: 22vh; background: #000; }
+.g5__lb--t { top: 0; transform: translateY(calc(-100% + var(--a) * 100%)); }
+.g5__lb--b { bottom: 0; transform: translateY(calc(100% - var(--a) * 100%)); }
+.g5__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 18px;
+  color: #ece5d8;
+}
+.g5__word h2 {
+  font-family: var(--f-classic);
+  font-weight: 300;
+  font-size: clamp(24px, 5.6vw, 92px);
+  letter-spacing: calc(.04em + var(--b) * .18em);
+  text-transform: uppercase;
+  opacity: var(--b);
+}
+.g5__word s { text-decoration: none; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .5em; text-transform: uppercase; color: #c8a96a; opacity: var(--b); }
+.g5__rule { width: 1px; height: clamp(40px, 8vh, 84px); background: linear-gradient(#c8a96a, transparent); transform: scaleY(var(--b)); transform-origin: 50% 0; }
+
+/* =====================================================================
+   G6 · LUXURY → EDITORIAL
+   The frame cuts into vertical shutters that slide apart, revealing
+   newsprint; a Didone headline bleeds in.
+   ===================================================================== */
+.g6 { --a: clamp(0, calc(var(--p, 0) * 1.9), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g6__paper { position: absolute; inset: 0; background: #efece3; }
+.g6__slices { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
+.g6__slices i {
+  background-image: url("assets/img/luxury.jpg");
+  background-size: 700% 100%;
+  background-position: calc(var(--i) * (100% / 6)) 50%;
+  filter: contrast(1.08) saturate(.8);
+  transform: translate3d(0, var(--sy), 0);
+  will-change: transform;
+}
+.g6__grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(18, 16, 14, .1) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  opacity: var(--b);
+}
+.g6__head {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 0 var(--pad);
+  font-family: var(--f-editorial);
+  font-weight: 400;
+  font-size: clamp(38px, 12vw, 190px);
+  line-height: .86;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  color: #12100e;
+  opacity: var(--b);
+  transform: scale(calc(.9 + var(--b) * .1));
+}
+.g6__head em { font-style: italic; color: #cf3626; }
+.g6__folio {
+  position: absolute;
+  right: var(--pad);
+  top: clamp(18px, 4vh, 34px);
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #5d5850;
+  opacity: var(--b);
+}
+
+/* =====================================================================
+   G7 · EDITORIAL → TECH
+   Headline letters break out of the baseline and re-seat as terminal
+   cells; a scanline wipes the stock to instrument black.
+   ===================================================================== */
+.g7 { --a: clamp(0, calc(var(--p, 0) * 2), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g7__paper { position: absolute; inset: 0; background: #efece3; }
+.g7__dark { position: absolute; inset: 0; background: #05080b; opacity: var(--a); }
+.g7__scan {
+  position: absolute;
+  left: 0; right: 0;
+  height: 34vh;
+  background: linear-gradient(to bottom, transparent, rgba(124, 245, 196, .16), transparent);
+  transform: translateY(calc(var(--a) * 130vh - 40vh));
+  opacity: calc(var(--a) * (1 - var(--b)));
+}
+.g7__letters {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-content: center;
+  font-family: var(--f-editorial);
+  font-weight: 400;
+  font-size: clamp(34px, 10vw, 160px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #12100e;
+  mix-blend-mode: difference;
+  color: #fff;
+  white-space: nowrap;
+}
+.g7__letters span {
+  display: inline-block;
+  transform: translate3d(calc(var(--lx) * var(--a) * 1px), calc(var(--ly) * var(--a) * 1px), 0) rotate(calc(var(--lr) * var(--a) * 1deg)) scale(calc(1 - var(--a) * .35));
+  opacity: calc(1 - var(--a) * 1.1);
+}
+.g7__cells { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(6, 1fr); gap: 8px; padding: 14vh var(--pad); }
+.g7__cells i {
+  border: 1px solid rgba(124, 245, 196, .2);
+  background: rgba(124, 245, 196, .04);
+  opacity: var(--b);
+  transform: translate3d(0, calc((1 - var(--b)) * 22px), 0) scaleY(calc(.4 + var(--b) * .6));
+}
+.g7__cells i:nth-child(7n) { background: rgba(124, 245, 196, .16); }
+.g7__cells i:nth-child(11n) { background: rgba(255, 180, 84, .18); border-color: rgba(255, 180, 84, .3); }
+.g7__prompt {
+  position: absolute;
+  left: var(--pad);
+  bottom: 22vh;
+  font-family: var(--f-mono);
+  font-size: clamp(11px, 1.4vw, 16px);
+  color: #7cf5c4;
+  opacity: var(--b);
+  letter-spacing: .04em;
+}
+.g7__prompt s { text-decoration: none; color: rgba(215, 228, 224, .4); }
+
+/* =====================================================================
+   G8 · TECH → 3D
+   The flat grid lifts off the plane and flies past the camera into
+   depth; the horizon tilts and the scene opens up.
+   ===================================================================== */
+.g8 { --a: clamp(0, calc(var(--p, 0) * 1.9), 1); --b: clamp(0, calc(var(--p, 0) * 2.4 - 1.4), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); perspective: 900px; }
+.g8__bg { position: absolute; inset: 0; background: #05080b; }
+.g8__deep { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 50%, #0b1430, #04060e 70%); opacity: var(--b); }
+.g8__floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60vh;
+  background-image:
+    linear-gradient(to right, rgba(111, 227, 255, .22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(111, 227, 255, .22) 1px, transparent 1px);
+  background-size: 80px 60px;
+  transform: perspective(500px) rotateX(72deg) translate3d(0, calc(var(--a) * 60px), 0);
+  transform-origin: 50% 100%;
+  opacity: calc(var(--a) * .8);
+  mask-image: linear-gradient(to top, #000, transparent 80%);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 80%);
+}
+.g8__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 10px;
+  padding: 12vh 8vw;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--a) * 12deg)) translate3d(0, calc(var(--a) * -4vh), calc(var(--a) * 260px));
+}
+.g8__grid i {
+  border: 1px solid rgba(111, 227, 255, .28);
+  background: rgba(111, 227, 255, .05);
+  transform: translate3d(0, 0, calc(var(--z) * var(--a) * 1px));
+  opacity: calc(1 - var(--b) * .85);
+  will-change: transform;
+}
+.g8__grid i:nth-child(3n) { background: rgba(155, 140, 255, .12); border-color: rgba(155, 140, 255, .4); }
+.g8__horizon { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(111, 227, 255, .8), transparent); opacity: var(--b); transform: scaleX(calc(.2 + var(--b) * .8)); }
+.g8__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--f-grotesk);
+  font-weight: 700;
+  font-size: clamp(34px, 9vw, 150px);
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  color: #e8f0ff;
+  opacity: var(--b);
+  transform: scale(calc(.7 + var(--b) * .34));
+}
+.g8__word em { display: block; font-style: normal; font-weight: 300; font-size: .18em; letter-spacing: .5em; color: rgba(232, 240, 255, .55); margin-top: 1.4em; }
+
+/* =====================================================================
+   G9 · 3D → EDITORIAL MINIMAL
+   Depth collapses onto one plane; colour drains; a single rule draws.
+   ===================================================================== */
+.g9 { --a: clamp(0, calc(var(--p, 0) * 1.9), 1); --b: clamp(0, calc(var(--p, 0) * 2.4 - 1.4), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g9__deep { position: absolute; inset: 0; background: radial-gradient(60% 55% at 50% 50%, #0b1430, #04060e 70%); }
+.g9__white { position: absolute; inset: 0; background: #fff; opacity: var(--a); }
+.g9__bits { position: absolute; inset: 0; }
+.g9__bits i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s, 40px);
+  height: var(--s, 40px);
+  border: 1px solid rgba(111, 227, 255, .5);
+  border-radius: 4px;
+  transform: translate(-50%, -50%) translate3d(calc(var(--dx) * (1 - var(--a)) * 1px), calc(var(--dy) * (1 - var(--a)) * 1px), 0) rotate(calc(var(--r) * (1 - var(--a)) * 1deg)) scaleY(calc(1 - var(--a) * .97));
+  opacity: calc(1 - var(--a) * .9);
+  will-change: transform;
+}
+.g9__rule {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 50%;
+  height: 1px;
+  background: #101010;
+  transform: scaleX(var(--b));
+  transform-origin: 0 50%;
+}
+.g9__word {
+  position: absolute;
+  left: var(--pad);
+  top: calc(50% - clamp(60px, 12vh, 150px));
+  font-family: var(--f-classic);
+  font-weight: 300;
+  font-size: clamp(28px, 6vw, 100px);
+  letter-spacing: -.02em;
+  color: #101010;
+  opacity: var(--b);
+  transform: translate3d(0, calc((1 - var(--b)) * 16px), 0);
+}
+.g9__word em { font-style: italic; }
+.g9__n {
+  position: absolute;
+  right: var(--pad);
+  top: calc(50% + clamp(20px, 4vh, 44px));
+  font-family: var(--f-sans);
+  font-size: 9.5px;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+  opacity: var(--b);
+}
+
+/* =====================================================================
+   G10 · EDITORIAL MINIMAL → GLASS + GRADIENT
+   A single point blooms into a saturated field; a glass sheet sweeps
+   across and leaves the atmosphere behind.
+   ===================================================================== */
+.g10 { --a: clamp(0, calc(var(--p, 0) * 2), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g10__white { position: absolute; inset: 0; background: #fff; }
+.g10__bloom {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 40vmax;
+  height: 40vmax;
+  transform: translate(-50%, -50%) scale(calc(var(--a) * 5.5));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #ff8fb1, transparent 60%),
+    radial-gradient(circle at 72% 40%, #7ee8fa, transparent 62%),
+    radial-gradient(circle at 50% 78%, #ffd166, transparent 60%),
+    #f6ecff;
+  filter: blur(calc(30px * (1 - var(--b)) + 12px));
+  opacity: var(--a);
+}
+.g10__sweep {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 46%;
+  background: rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-inline: 1px solid rgba(255, 255, 255, .7);
+  transform: translate3d(calc(-120% + var(--b) * 340%), 0, 0) skewX(-8deg);
+  opacity: calc(var(--b) * (1 - var(--b)) * 4);
+}
+.g10__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--f-corp);
+  font-weight: 700;
+  font-size: clamp(28px, 6vw, 96px);
+  letter-spacing: -.045em;
+  color: #1b1230;
+  opacity: var(--b);
+  transform: scale(calc(.94 + var(--b) * .06));
+}
+.g10__word u {
+  text-decoration: none;
+  background: linear-gradient(100deg, #ff5f8f, #ff9d5c 45%, #6b7bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =====================================================================
+   G11 · GLASS + GRADIENT → CREATIVE
+   The gradient smears into bands, type slams in at an angle.
+   ===================================================================== */
+.g11 { --a: clamp(0, calc(var(--p, 0) * 2), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g11__field {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(38% 34% at 20% 24%, #ff8fb1, transparent 62%),
+    radial-gradient(34% 32% at 78% 26%, #7ee8fa, transparent 62%),
+    radial-gradient(44% 40% at 52% 84%, #ffd166, transparent 62%),
+    #f6ecff;
+}
+.g11__smear { position: absolute; inset: 0; }
+.g11__smear i {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: var(--t);
+  height: var(--h);
+  background: var(--c);
+  transform: translate3d(calc(var(--dx) * var(--a) * 1%), 0, 0) scaleY(calc(1 + var(--a) * var(--sy)));
+  filter: blur(calc(var(--a) * 8px));
+  will-change: transform;
+}
+.g11__paper { position: absolute; inset: 0; background: #e9e4d8; opacity: var(--b); }
+.g11__ribbon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 42%;
+  height: clamp(48px, 9vh, 96px);
+  background: #d8ff3e;
+  border-block: 2px solid #0e0e0e;
+  transform: rotate(-2deg) translate3d(calc((1 - var(--b)) * -110%), 0, 0);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.g11__ribbon span {
+  font-family: var(--f-brut);
+  font-stretch: 112%;
+  font-weight: 900;
+  font-size: clamp(18px, 3vw, 42px);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: #0e0e0e;
+  padding-left: 20px;
+}
+.g11__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-family: var(--f-brut);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(40px, 12vw, 200px);
+  line-height: .84;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  color: #0e0e0e;
+  opacity: var(--b);
+  transform: rotate(calc(-6deg * (1 - var(--b)))) skewX(calc(-10deg * (1 - var(--b)))) scale(calc(.8 + var(--b) * .2));
+}
+.g11__word em { font-style: normal; -webkit-text-stroke: 2px #0e0e0e; color: transparent; }
+
+/* =====================================================================
+   G12 · CREATIVE → STORY
+   Everything scatters off-frame, an iris closes to black, timecode in.
+   ===================================================================== */
+.g12 { --a: clamp(0, calc(var(--p, 0) * 2), 1); --b: clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1); --mid: clamp(0, calc(var(--p, 0) * 4 - 1), 1); }
+.g12__paper { position: absolute; inset: 0; background: #e9e4d8; }
+.g12__bits { position: absolute; inset: 0; overflow: hidden; }
+.g12__bits i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  background: var(--c);
+  border: 2px solid #0e0e0e;
+  transform: translate(-50%, -50%) translate3d(calc(var(--dx) * var(--a) * 1px), calc(var(--dy) * var(--a) * 1px), 0) rotate(calc(var(--r) * var(--a) * 1deg));
+  opacity: calc(1 - var(--a) * 1.1);
+  will-change: transform;
+}
+.g12__iris {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  clip-path: circle(calc(var(--b) * 150%) at 50% 50%);
+}
+.g12__iris2 {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--a) * .4);
+}
+.g12__tc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  opacity: var(--b);
+  font-family: var(--f-mono);
+  color: #f2efe8;
+}
+.g12__tc b { font-weight: 400; font-size: clamp(14px, 2.2vw, 26px); letter-spacing: .3em; color: #e6c68a; }
+.g12__tc s { text-decoration: none; font-size: 9px; letter-spacing: .4em; text-transform: uppercase; color: rgba(242, 239, 232, .5); }
+.g12__tc i { display: block; width: 1px; height: 40px; background: linear-gradient(#e6c68a, transparent); }

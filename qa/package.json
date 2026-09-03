@@ -1,0 +1,14 @@
+{
+  "name": "web-designer-qa",
+  "private": true,
+  "description": "Verification harness for the WEB DESIGNER showcase. Run: npm install, then node smoke.js / node verify-transitions.js",
+  "scripts": {
+    "smoke": "node smoke.js",
+    "transitions": "node verify-transitions.js",
+    "test": "node smoke.js && node verify-transitions.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "postcss": "^8.4.0"
+  }
+}

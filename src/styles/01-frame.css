@@ -1,0 +1,212 @@
+/* =====================================================================
+   WEB DESIGNER — 01 · PROLOGUE & EPILOGUE (the frame around the journey)
+   ===================================================================== */
+
+.prologue {
+  position: relative;
+  height: calc(var(--vh) * 165);
+  background: #05050a;
+  color: #efece6;
+  isolation: isolate;
+}
+.prologue__stage {
+  position: sticky;
+  top: 0;
+  height: calc(var(--vh) * 100);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.prologue__field {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgba(120, 96, 255, .16), transparent 70%),
+    radial-gradient(45% 40% at 78% 78%, rgba(255, 122, 89, .1), transparent 70%);
+  transform: scale(calc(1 + var(--p, 0) * .18)) translate3d(0, calc(var(--p, 0) * -4%), 0);
+}
+.prologue__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .055) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%, 100% 12vh;
+  opacity: calc(.9 - var(--p, 0));
+}
+
+.prologue__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 var(--pad);
+  text-align: center;
+  transform: scale(calc(1 - var(--p, 0) * .22)) translate3d(0, calc(var(--p, 0) * -8vh), 0);
+  opacity: calc(1 - var(--p, 0) * 1.35);
+}
+.prologue__over {
+  font-family: var(--f-mono);
+  font-size: clamp(9px, 1vw, 11px);
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  opacity: .5;
+  margin-bottom: clamp(18px, 4vh, 40px);
+}
+.prologue__title {
+  font-family: var(--f-display);
+  font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 144;
+  font-weight: 300;
+  font-size: clamp(52px, 15.5vw, 240px);
+  line-height: .84;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+.prologue__title em {
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 60, "WONK" 1, "opsz" 144;
+  display: block;
+  letter-spacing: -.02em;
+}
+.prologue__sub {
+  margin-top: clamp(20px, 4vh, 44px);
+  font-size: clamp(14px, 1.5vw, 19px);
+  line-height: 1.5;
+  opacity: .68;
+  max-width: 44ch;
+  margin-inline: auto;
+}
+.prologue__sub b { font-weight: 500; opacity: 1; }
+
+.prologue__index {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  padding: 0 var(--pad) clamp(22px, 6vh, 60px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 2px 18px;
+  opacity: calc(.62 - var(--p, 0) * 1.6);
+}
+.prologue__index a {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .45;
+  transition: opacity .3s var(--e-out), color .3s var(--e-out);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prologue__index a:hover { opacity: 1; }
+.prologue__index a s { text-decoration: none; opacity: .4; margin-right: .7em; }
+
+@media (max-width: 760px) {
+  .prologue__index { display: none; }
+  .prologue { height: calc(var(--vh) * 130); }
+}
+
+/* ------------------------------------------------------------------ */
+.epilogue {
+  position: relative;
+  background: #06060b;
+  color: #efece6;
+  padding: clamp(90px, 18vh, 190px) 0 clamp(40px, 8vh, 80px);
+  isolation: isolate;
+  overflow: clip;
+}
+.epilogue__glow {
+  position: absolute;
+  inset: -20% 0 auto;
+  height: 70vh;
+  background: radial-gradient(50% 60% at 50% 0%, rgba(126, 100, 255, .2), transparent 70%);
+  pointer-events: none;
+}
+.epilogue__head {
+  position: relative;
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 20, "WONK" 1;
+  font-size: clamp(38px, 8.4vw, 132px);
+  line-height: .94;
+  letter-spacing: -.028em;
+  max-width: 15ch;
+}
+.epilogue__head em { font-style: italic; opacity: .55; }
+.epilogue__lead {
+  margin-top: clamp(22px, 4vh, 40px);
+  max-width: 46ch;
+  font-size: clamp(14px, 1.35vw, 18px);
+  opacity: .62;
+  line-height: 1.62;
+}
+.epilogue__cta {
+  margin-top: clamp(30px, 6vh, 60px);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 30px;
+  border: 1px solid rgba(239, 236, 230, .28);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  transition: background .5s var(--e-out), color .5s var(--e-out), border-color .5s var(--e-out);
+}
+.epilogue__cta:hover { background: #efece6; color: #06060b; border-color: #efece6; }
+.epilogue__cta span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.epilogue__list {
+  margin-top: clamp(60px, 12vh, 130px);
+  border-top: 1px solid rgba(239, 236, 230, .14);
+}
+.epilogue__list a {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(14px, 2.4vh, 22px) 0;
+  border-bottom: 1px solid rgba(239, 236, 230, .1);
+  transition: padding-left .6s var(--e-out), color .4s var(--e-out);
+}
+.epilogue__list a:hover { padding-left: 18px; color: #fff; }
+.epilogue__list s {
+  text-decoration: none;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  opacity: .45;
+}
+.epilogue__list strong {
+  font-weight: 400;
+  font-size: clamp(16px, 2.4vw, 30px);
+  letter-spacing: -.01em;
+}
+.epilogue__list i {
+  font-style: normal;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .4;
+}
+.epilogue__foot {
+  margin-top: clamp(44px, 8vh, 90px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .42;
+}
+@media (max-width: 620px) {
+  .epilogue__list a { grid-template-columns: 40px 1fr; }
+  .epilogue__list i { display: none; }
+}

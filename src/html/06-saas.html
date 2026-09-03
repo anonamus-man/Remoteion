@@ -1,0 +1,268 @@
+<!-- =====================================================================
+     03 · SAAS WEBSITE
+     ===================================================================== -->
+<section class="exp exp--saas" id="exp-03" data-stop data-idx="03" data-name="SAAS WEBSITE">
+
+  <nav class="sa-nav">
+    <a class="sa-nav__mark" href="#exp-03"><i></i> Vantage</a>
+    <div class="sa-nav__links">
+      <a href="#sa-product">Product</a>
+      <a href="#sa-features">Features</a>
+      <a href="#sa-pricing">Pricing</a>
+      <a href="#sa-quotes">Customers</a>
+      <a href="#sa-cta">Docs</a>
+    </div>
+    <div class="sa-nav__act">
+      <a class="sa-btn sa-btn--ghost" href="#sa-cta">Sign in</a>
+      <a class="sa-btn sa-btn--fill" href="#sa-cta">Start free <span>→</span></a>
+    </div>
+  </nav>
+
+  <header class="sa-hero">
+    <span class="sa-pill" data-rv><b>New</b> Replay any pipeline run, frame by frame</span>
+    <h1 class="sa-hero__h" data-rv="lines" style="--d:90ms">
+      <span><span>Ship the pipeline</span></span>
+      <span><span>you'll never <u>babysit.</u></span></span>
+    </h1>
+    <p class="sa-hero__p" data-rv style="--d:220ms">
+      Vantage turns your warehouse ingestion into an observable system —
+      lineage, cost and failure state in one place, with a five-minute setup
+      and no infrastructure to run.
+    </p>
+
+    <form class="sa-capture" data-rv style="--d:300ms">
+      <input type="email" placeholder="you@company.com" aria-label="Work email">
+      <button class="sa-btn sa-btn--fill" type="submit">Get access</button>
+    </form>
+    <p class="sa-hero__fine" data-rv style="--d:360ms">Free for 14 days · No card · SOC 2 Type II</p>
+
+    <div class="sa-window" id="sa-product" data-rv="mask">
+      <div class="sa-window__bar">
+        <span class="sa-window__dots"><i></i><i></i><i></i></span>
+        <span class="sa-window__url"><b>●</b> app.vantagegrid.io / overview</span>
+      </div>
+      <div class="sa-app">
+        <aside class="sa-app__side">
+          <em>Workspace</em>
+          <a class="is-on" href="#sa-product"><i></i> Overview</a>
+          <a href="#sa-product"><i></i> Pipelines</a>
+          <a href="#sa-product"><i></i> Lineage</a>
+          <a href="#sa-product"><i></i> Cost map</a>
+          <hr>
+          <em>Operate</em>
+          <a href="#sa-product"><i></i> Incidents</a>
+          <a href="#sa-product"><i></i> Replay</a>
+          <a href="#sa-product"><i></i> Alerts</a>
+          <a href="#sa-product"><i></i> Settings</a>
+        </aside>
+
+        <div class="sa-app__main">
+          <div class="sa-app__top">
+            <h4>Ingestion overview</h4>
+            <span class="sa-live"><i></i> Live · 18 regions</span>
+          </div>
+
+          <div class="sa-kpis">
+            <div class="sa-kpi"><s>Throughput</s><b>2.4M</b><em class="up">▲ 12.4%</em></div>
+            <div class="sa-kpi"><s>P95 latency</s><b>38ms</b><em class="up">▼ 9.1%</em></div>
+            <div class="sa-kpi"><s>Compute</s><b>$1,904</b><em class="dn">▲ 2.8%</em></div>
+            <div class="sa-kpi"><s>Freshness</s><b>99.98%</b><em class="up">on target</em></div>
+          </div>
+
+          <div class="sa-chart">
+            <svg viewBox="0 0 600 168" preserveAspectRatio="none" role="img" aria-label="Rows ingested over the last 30 days">
+              <defs>
+                <linearGradient id="saGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#2fd6c3"/>
+                </linearGradient>
+                <linearGradient id="saFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7c5cff" stop-opacity=".36"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="gl">
+                <line x1="0" y1="34" x2="600" y2="34"/><line x1="0" y1="78" x2="600" y2="78"/>
+                <line x1="0" y1="122" x2="600" y2="122"/><line x1="0" y1="166" x2="600" y2="166"/>
+              </g>
+              <path class="ar" d="M0,126 C40,118 60,96 100,102 C140,108 160,72 200,66 C240,60 260,88 300,80 C340,72 360,44 400,52 C440,60 460,34 500,28 C540,22 560,40 600,18 L600,168 L0,168 Z" fill="url(#saFill)"/>
+              <path class="ln" vector-effect="non-scaling-stroke" d="M0,126 C40,118 60,96 100,102 C140,108 160,72 200,66 C240,60 260,88 300,80 C340,72 360,44 400,52 C440,60 460,34 500,28 C540,22 560,40 600,18"/>
+            </svg>
+          </div>
+
+          <div class="sa-table">
+            <div class="sa-table__r head"><span>Pipeline</span><i>Rows / min</i><i>P95</i><span>State</span></div>
+            <div class="sa-table__r"><b>orders.raw → marts</b><i>812,440</i><i>31ms</i><span class="sa-badge ok">Healthy</span></div>
+            <div class="sa-table__r"><b>events.clickstream</b><i>1,104,880</i><i>44ms</i><span class="sa-badge ok">Healthy</span></div>
+            <div class="sa-table__r"><b>crm.accounts_sync</b><i>9,220</i><i>118ms</i><span class="sa-badge warn">Degraded</span></div>
+            <div class="sa-table__r"><b>billing.invoices_v2</b><i>44,010</i><i>27ms</i><span class="sa-badge run">Backfilling</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sa-sec" id="sa-features">
+    <div class="sa-sec__head">
+      <h2 data-rv="mask">Everything a pipeline needs, nothing a pipeline doesn't.</h2>
+      <p data-rv style="--d:120ms">Five capabilities that replace the four tools you are currently stitching together with cron jobs and hope.</p>
+    </div>
+
+    <div class="sa-bento">
+      <article class="sa-tile sa-tile--a" data-rv>
+        <div>
+          <h3>Autoscaling ingestion</h3>
+          <p>Throughput follows demand within one scheduling window. No queue tuning, no reserved capacity you pay for at 3am.</p>
+        </div>
+        <div class="sa-tile__viz sa-pipe">
+          <div class="sa-pipe__r"><span>orders</span><span class="sa-pipe__bar"><i style="--w:86%"></i></span><span>86%</span></div>
+          <div class="sa-pipe__r"><span>events</span><span class="sa-pipe__bar"><i style="--w:64%"></i></span><span>64%</span></div>
+          <div class="sa-pipe__r"><span>billing</span><span class="sa-pipe__bar"><i style="--w:41%"></i></span><span>41%</span></div>
+        </div>
+      </article>
+
+      <article class="sa-tile sa-tile--b" data-rv style="--d:90ms">
+        <h3>Observability by default</h3>
+        <p>Lineage, freshness and row counts are captured on every run. You never write a test to discover a silent empty table again.</p>
+        <div class="sa-tile__viz sa-nodes" aria-hidden="true"></div>
+      </article>
+
+      <article class="sa-tile sa-tile--c" data-rv style="--d:150ms">
+        <h3>Cost guardrails</h3>
+        <p>Per-team budgets with hard stops, and a map of exactly which query spent the money.</p>
+      </article>
+      <article class="sa-tile sa-tile--d" data-rv style="--d:210ms">
+        <h3>Replay</h3>
+        <p>Re-run any historical window with the code and data as they were. Debugging becomes archaeology, not guesswork.</p>
+      </article>
+      <article class="sa-tile sa-tile--e" data-rv style="--d:270ms">
+        <h3>Governance</h3>
+        <p>Column-level policies, PII tagging and audit export — enforced in the engine, not in a wiki.</p>
+        <div class="sa-tile__viz sa-spark" aria-hidden="true"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sa-sec">
+    <div class="sa-benefits">
+      <div>
+        <div class="sa-sec__head" style="margin-bottom:0">
+          <h2 data-rv="mask">Set up in an afternoon. Forget about it for a year.</h2>
+          <p data-rv style="--d:100ms">Vantage runs in your cloud account. Your data never leaves it; only metadata does.</p>
+        </div>
+        <ul class="sa-check">
+          <li data-rv><i>✓</i><div><h4>One dependency</h4><p>A single read-only role. No agents, no sidecars, no vendor VPC peering.</p></div></li>
+          <li data-rv style="--d:80ms"><i>✓</i><div><h4>Deterministic replay</h4><p>Every run is content-addressed. Re-run yesterday with today's code, or the reverse.</p></div></li>
+          <li data-rv style="--d:160ms"><i>✓</i><div><h4>Alerts that stay quiet</h4><p>Anomaly detection tuned on 18 months of warehouse telemetry, not a fixed threshold.</p></div></li>
+          <li data-rv style="--d:240ms"><i>✓</i><div><h4>Leaves cleanly</h4><p>Open formats throughout. Export every lineage graph as SQL, forever, no licence required.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="sa-code" data-rv style="--d:120ms">
+        <div class="sa-code__bar"><i></i> vantage.config.ts</div>
+<pre><code><span class="c">// 1. point Vantage at your warehouse</span>
+<span class="k">export default</span> defineConfig({
+  warehouse: <span class="s">"snowflake://eu-west-1/analytics"</span>,
+  freshness: { target: <span class="s">"5m"</span>, alert: <span class="s">"slack:#data"</span> },
+
+  <span class="c">// 2. declare what matters</span>
+  pipelines: [
+    { name: <span class="s">"orders"</span>, sla: <span class="n">99.9</span>, budget: <span class="s">"$400/mo"</span> },
+    { name: <span class="s">"events"</span>, sla: <span class="n">99.5</span>, replay: <span class="k">true</span> },
+  ],
+
+  <span class="c">// 3. ship it</span>
+  deploy: { strategy: <span class="s">"blue-green"</span>, window: <span class="s">"02:00"</span> },
+})</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-sec sa-pricing" id="sa-pricing">
+    <div class="sa-sec__head">
+      <h2 data-rv="mask">Pricing that scales with rows, not with seats.</h2>
+      <p data-rv style="--d:100ms">Invite the whole company. We charge for the data you move.</p>
+      <div class="sa-toggle" role="group" aria-label="Billing cycle">
+        <button type="button" class="is-on" data-cycle="monthly">Monthly</button>
+        <button type="button" data-cycle="annual">Annual <s>−20%</s></button>
+      </div>
+    </div>
+
+    <div class="sa-plans">
+      <article class="sa-plan" data-rv>
+        <span class="sa-plan__tag">Starter</span>
+        <div class="sa-plan__price"><b><span data-price data-monthly="$0" data-annual="$0">$0</span></b><s>/ month</s></div>
+        <p data-note data-note-m="Up to 250k rows per day." data-note-a="Up to 250k rows per day.">Up to 250k rows per day.</p>
+        <ul><li>3 pipelines</li><li>7-day retention</li><li>Community support</li><li>Single region</li></ul>
+        <a class="sa-btn sa-btn--ghost" href="#sa-cta">Start free</a>
+      </article>
+
+      <article class="sa-plan is-hi" data-rv style="--d:90ms">
+        <span class="sa-plan__tag">Growth · most popular</span>
+        <div class="sa-plan__price"><b><span data-price data-monthly="$240" data-annual="$192">$240</span></b><s>/ month</s></div>
+        <p data-note data-note-m="Up to 20M rows per day, per team." data-note-a="Billed yearly — two months free.">Up to 20M rows per day, per team.</p>
+        <ul><li>Unlimited pipelines</li><li>90-day retention + replay</li><li>Cost guardrails &amp; budgets</li><li>Slack &amp; PagerDuty alerts</li><li>SSO / SAML</li></ul>
+        <a class="sa-btn sa-btn--fill" href="#sa-cta">Start 14-day trial</a>
+      </article>
+
+      <article class="sa-plan" data-rv style="--d:180ms">
+        <span class="sa-plan__tag">Scale</span>
+        <div class="sa-plan__price"><b><span data-price data-monthly="Custom" data-annual="Custom">Custom</span></b><s>annual agreement</s></div>
+        <p data-note data-note-m="Unlimited volume with committed spend." data-note-a="Unlimited volume with committed spend.">Unlimited volume with committed spend.</p>
+        <ul><li>Private deployment</li><li>Unlimited retention</li><li>Audit export &amp; SOC 2 pack</li><li>Named solutions architect</li><li>99.99% SLA</li></ul>
+        <a class="sa-btn sa-btn--ghost" href="#sa-cta">Talk to sales</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sa-sec" id="sa-quotes">
+    <div class="sa-sec__head">
+      <h2 data-rv="mask">Teams that stopped paging each other.</h2>
+    </div>
+    <div class="sa-quotes">
+      <figure class="sa-q" data-rv>
+        <blockquote>“We deleted three internal dashboards the week we switched. Everything they told us, Vantage already knew.”</blockquote>
+        <div class="sa-q__who"><i style="background:linear-gradient(140deg,#7c5cff,#2fd6c3)">AK</i><div><strong>Aiko Tanaka</strong><span>Head of Data · Lumen Freight</span></div></div>
+        <span class="sa-q__metric">−71% pipeline incidents</span>
+      </figure>
+      <figure class="sa-q" data-rv style="--d:90ms">
+        <blockquote>“Replay is the feature I did not know I was missing until I watched a junior engineer fix a bad backfill in eleven minutes.”</blockquote>
+        <div class="sa-q__who"><i style="background:linear-gradient(140deg,#ffb454,#ff7a59)">DM</i><div><strong>Daniel Mbeki</strong><span>Staff Engineer · Cartogram</span></div></div>
+        <span class="sa-q__metric">11 min vs 2 days</span>
+      </figure>
+      <figure class="sa-q" data-rv style="--d:180ms">
+        <blockquote>“Our compute bill went down 22% in the first quarter, purely because someone could finally see who was spending what.”</blockquote>
+        <div class="sa-q__who"><i style="background:linear-gradient(140deg,#2fd6c3,#7c5cff)">SR</i><div><strong>Sofia Ricci</strong><span>VP Platform · Northbank</span></div></div>
+        <span class="sa-q__metric">−22% compute spend</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sa-cta" id="sa-cta">
+    <h2 data-rv="mask">Your pipeline is already running. Make it visible.</h2>
+    <p data-rv style="--d:100ms">Connect a read-only role and see your lineage map before the coffee is cold.</p>
+    <div class="sa-cta__acts" data-rv style="--d:180ms">
+      <a class="sa-btn sa-btn--fill" href="#sa-cta">Start free <span>→</span></a>
+      <a class="sa-btn sa-btn--ghost" href="#sa-cta">Book a walkthrough</a>
+    </div>
+  </section>
+
+  <footer class="sa-foot">
+    <span>© 2026 Vantage Systems Inc.</span>
+    <nav><a href="#sa-features">Product</a><a href="#sa-pricing">Pricing</a><a href="#sa-cta">Status</a><a href="#sa-cta">Security</a><a href="#sa-cta">Careers</a></nav>
+    <span>SOC 2 Type II · GDPR · 99.99% uptime</span>
+  </footer>
+</section>
+
+<!-- ================= GATE 03 · SAAS → GLASSMORPHISM ================= -->
+<div class="gate g3" data-scene data-stop data-from="SAAS" data-to="GLASSMORPHISM" data-to-idx="04" aria-hidden="true">
+  <div class="gate__stage">
+    <div class="gate__layer g3__bg"></div>
+    <div class="gate__layer g3__field"></div>
+    <div class="g3__panels">
+      <div class="g3__panel g3__panel--1"><h3>Throughput</h3><p>Autoscaling across 18 regions.</p><i style="--w:74%"></i></div>
+      <div class="g3__panel g3__panel--2"><h3>Observability</h3><p>Lineage captured on every run.</p><i style="--w:52%"></i></div>
+      <div class="g3__panel g3__panel--3"><h3>Cost map</h3><p>Per-team budgets, enforced.</p><i style="--w:38%"></i></div>
+    </div>
+    <div class="g3__chip">Frosted · translucent · layered</div>
+    <div class="gate__cap"><i></i> Entering · Glassmorphism Website</div>
+  </div>
+</div>
